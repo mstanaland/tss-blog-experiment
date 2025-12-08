@@ -67,6 +67,7 @@ const posts = defineCollection({
     title: z.string(),
     summary: z.string(),
     content: z.string(),
+    category: z.enum(["Code", "Design", "Photo"]),
     thumbnail: z.string().optional(),
     postDate: zYmdDate,
     modifiedDate: zYmdDate.optional(),

@@ -1,12 +1,24 @@
 @import "tailwindcss";
+@import "./styles/graphik.css";
+@import "./styles/GlassPill.css";
 
 body {
   @apply m-0;
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    "Graphik Web",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    sans-serif;
+  /* -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
 }
 
 code {
@@ -16,4 +28,61 @@ code {
 
 @view-transition {
   navigation: auto;
+}
+
+:root {
+  --reveal-easing: linear(
+    0,
+    0.029 1.6%,
+    0.123 3.5%,
+    0.651 10.6%,
+    0.862 14.1%,
+    1.002 17.7%,
+    1.046 19.6%,
+    1.074 21.6%,
+    1.087 23.9%,
+    1.086 26.6%,
+    1.014 38.5%,
+    0.994 46.3%,
+    1
+  );
+}
+
+.reveal-slide-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: var(--reveal-easing);
+}
+
+.loaded .reveal-slide-up,
+.reveal-slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-pop {
+  opacity: 0;
+  filter: blur(20px);
+  transform: scale(0.8);
+  transition-property: opacity, transform, filter;
+  transition-duration: 700ms;
+  transition-timing-function: var(--reveal-easing);
+  transition-delay: var(--reveal-pop-delay);
+}
+
+.reveal-pop.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.graph-paper {
+  position: absolute;
+  inset: -16px;
+  background-size: 42px 42px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 1px, transparent 1px);
 }

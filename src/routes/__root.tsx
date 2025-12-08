@@ -7,6 +7,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
+import * as React from "react";
+
 import Header from "../components/Header";
 
 import appCss from "../styles.css?url";
@@ -50,7 +52,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="text-zinc-600">
         <Header />
         {children}
         <TanStackDevtools
