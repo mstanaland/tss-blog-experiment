@@ -11,7 +11,7 @@ import * as React from "react";
 
 import Header from "../components/Header";
 
-import appCss from "../styles.css?url";
+import appCss from "../styles/globals.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -52,7 +52,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="text-zinc-600">
+      <body className="text-zinc-700">
         <Header />
         {children}
         <TanStackDevtools

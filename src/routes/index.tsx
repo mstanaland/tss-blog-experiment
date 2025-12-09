@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
-import { useLoaded } from "@/utils";
+import { useLoaded } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({ component: App });
 
@@ -13,9 +13,7 @@ function App() {
         src="https://thatmichael.com/wp-content/uploads/2017/01/L1000112-Edit-tm.jpg"
         className="aspect-video object-cover w-full bg-zinc-200 rounded-lg mb-8"
       /> */}
-      <h1 className="mb-8 text-4xl font-bold text-zinc-800">
-        👋 Hey, I’m Michael
-      </h1>
+      <h1 className="mb-8 text-4xl font-bold">👋 Hey, I’m Michael</h1>
       <p className="text-md leading-relaxed">
         Frontend/design engineer working to make{" "}
         <a

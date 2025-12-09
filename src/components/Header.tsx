@@ -3,8 +3,8 @@ import { Search } from "lucide-react";
 
 export default function Header() {
   return (
-    <header className="max-w-2xl mx-auto p-4 my-8 text-sm flex justify-between items-center">
-      <nav className="flex gap-8 items-baseline">
+    <header className="mx-auto my-8 flex max-w-2xl items-center justify-between p-4 text-sm">
+      <nav className="flex items-baseline gap-8">
         <Link
           to="/"
           className="p-1"
@@ -15,18 +15,18 @@ export default function Header() {
           Home
         </Link>
         <Link to="/posts" className="p-1">
-          Code
+          Articles
         </Link>
         <Link to="/posts" className="p-1">
-          Design
+          Work
         </Link>
         <Link to="/posts" className="p-1">
-          Photo
+          About
         </Link>
       </nav>
 
-      <button className="p-1 cursor-pointer">
-        <Search className="w-5 h-5" />
+      <button className="cursor-pointer p-1">
+        <Search className="h-5 w-5" />
       </button>
     </header>
   );

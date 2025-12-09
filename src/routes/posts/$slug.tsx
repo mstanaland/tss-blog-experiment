@@ -3,7 +3,8 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { allPosts } from "content-collections";
 
 import { Mdx } from "@/components/mdx-components";
-import { useLoaded, formatDate } from "@/utils";
+import { useLoaded, formatDate } from "@/lib/utils";
+import { GlassPill } from "@/content/sea-glass/GlassPill";
 
 export const Route = createFileRoute("/posts/$slug")({
   beforeLoad: () => ({
@@ -29,12 +30,24 @@ function RouteComponent() {
 
   return (
     <main className="mx-auto max-w-2xl p-4">
-      <h1 className="mb-8 text-5xl font-bold">{post.title}</h1>
-      <div className="mb-6 text-xs tracking-wider text-zinc-500 uppercase">
-        <span className="font-semibold">{post.category}</span>
-        <span className="text-zinc-400"> / {formatDate(post.postDate)}</span>
-      </div>
-      <Mdx code={post.mdx} />
+      <article>
+        <header className="flex flex-col">
+          <h1 className="mt-3 text-4xl font-bold text-zinc-800">
+            {post.title}
+          </h1>
+          <time
+            dateTime="2022-09-05"
+            className="order-first flex items-center text-zinc-400"
+          >
+            <span className="h-4 w-0.5 rounded-full bg-zinc-200"></span>
+            <span className="ml-3">{formatDate(post.postDate)}</span>
+          </time>
+        </header>
+
+        <div className="prose prose-zinc mt-10">
+          <Mdx code={post.mdx} />
+        </div>
+      </article>
     </main>
   );
 }

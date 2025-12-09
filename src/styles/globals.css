@@ -1,6 +1,9 @@
 @import "tailwindcss";
-@import "./styles/graphik.css";
-@import "./styles/GlassPill.css";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+@import "./shadcn.css";
+@import "./graphik.css";
+@import "./GlassPill.css";
 
 body {
   @apply m-0;
